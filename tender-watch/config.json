@@ -137,12 +137,37 @@
       "note": "In-tend requires authorised feed/API access for tender-feed use."
     },
     {
-      "id": "atamis",
-      "name": "Atamis portals",
-      "type": "generic-feed",
-      "enabled": false,
-      "url": "",
-      "note": "Add public opportunity/CSV feed URLs for specific buying organisations."
+      "id": "yor-tender",
+      "type": "yortender-public",
+      "name": "YORtender (public)",
+      "enabled": true,
+      "url": "https://yortender.eu-supply.com/ctm/supplier/publictenders?B=YORTENDER",
+      "note": "Public open notices only. Registration may be needed to bid."
+    },
+    {
+      "id": "bradford-doors",
+      "name": "Bradford doors and windows (tracked)",
+      "type": "watched-framework",
+      "enabled": true,
+      "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsRecordPackages/ocds-h6vhtk-07c794",
+      "ocid": "ocds-h6vhtk-07c794",
+      "watchNote": "BMC check: confirm whether non-residential work can be bid for separately before pricing."
+    },
+    {
+      "id": "nhs-atamis",
+      "type": "atamis-via-find-a-tender",
+      "name": "NHS Atamis (via Find a Tender)",
+      "enabled": true,
+      "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages",
+      "note": "Public government notices that link to NHS Atamis and match the operating area. No private invitations or portal-only notices."
+    },
+    {
+      "id": "the-chest",
+      "type": "the-chest-public",
+      "name": "The Chest (public)",
+      "enabled": true,
+      "url": "https://procontract.due-north.com/Opportunities/Index?resetFilter=True&applyFilter=True&p=e0cc5631-4690-e511-80fb-000c29c9ba21&v=1",
+      "note": "Public North West opportunities. No private invitations."
     }
   ]
 }

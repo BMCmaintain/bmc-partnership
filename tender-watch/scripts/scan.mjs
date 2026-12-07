@@ -30,7 +30,7 @@ function normaliseRelease(release, source) {
   const classifications = [tender.mainProcurementCategory, ...items.map(i => i.classification?.description), ...items.flatMap(i => arr(i.additionalClassifications).map(c => c.description))].filter(Boolean);
   const docs = arr(tender.documents || release.documents);
   const url = first(
-    ['find-a-tender', 'nepo-open', 'pagabo-framework'].includes(source.id) && /^\d{6}-\d{4}$/.test(release.id || '') ? `https://www.find-tender.service.gov.uk/Notice/${release.id}` : '',
+    (['find-a-tender', 'nepo-open', 'nhs-atamis'].includes(source.id) || source.type === 'watched-framework') && /^\d{6}-\d{4}$/.test(release.id || '') ? `https://www.find-tender.service.gov.uk/Notice/${release.id}` : '',
     tender.documents?.find?.(d => d.url)?.url,
     docs.find(d => d.url)?.url,
     release.uri,
@@ -107,7 +107,47 @@ async function fetchJson(url) {
   }
 }
 
-async function collectPackages(url) {
+const directPortalModules = {
+  'yortender-public': { module: './bmc-yor.mjs', exportName: 'collectYortender', hosts: ['yortender.eu-supply.com', 'uk.eu-supply.com'] },
+  'the-chest-public': { module: './bmc-chest.mjs', exportName: 'collectChest', hosts: ['procontract.due-north.com', 'www.the-chest.org.uk', 'the-chest.org.uk'] }
+};
+
+function readPortal(allowedHosts) {
+  return async (value, options = {}) => {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || !allowedHosts.includes(url.hostname)) throw new Error('Unexpected portal address');
+    const response = await fetch(url, {
+      ...options,
+      redirect: 'error',
+      signal: AbortSignal.timeout(14000),
+      headers: { 'user-agent': 'BMC-Tender-Watch/1.0', accept: 'text/html,text/csv,application/json', ...options.headers }
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.text();
+  };
+}
+
+function normalisePortalRow(row, source) {
+  let url;
+  try { url = new URL(row.url); } catch { return null; }
+  if (url.protocol !== 'https:' || !directPortalModules[source.type].hosts.includes(url.hostname)) return null;
+  return {
+    id: clean(row.id), source: source.name, sourceId: source.id,
+    title: clean(row.title).slice(0, 350), description: clean(row.description).slice(0, 5000),
+    buyer: clean(row.buyer), location: clean(row.location), value: Number(row.value) || 0,
+    currency: clean(row.currency || 'GBP'), published: clean(row.published), deadline: clean(row.deadline),
+    url: url.href, classifications: arr(row.classifications).map(clean).filter(Boolean)
+  };
+}
+
+const packageRequests = new Map();
+function collectPackages(url) {
+  const key = url.href;
+  if (!packageRequests.has(key)) packageRequests.set(key, readPackages(url));
+  return packageRequests.get(key);
+}
+
+async function readPackages(url) {
   const releases = [];
   const origin = url.origin;
   const visited = new Set();
@@ -137,11 +177,19 @@ function isOpenRelease(release) {
 
 async function collect(source) {
   if (!source.enabled) return { source, tenders: [], status: 'disabled' };
-  const lookback = source.type === 'nepo-via-find-a-tender' ? 30 : 7;
+  if (Object.hasOwn(directPortalModules, source.type)) {
+    const spec = directPortalModules[source.type];
+    const parser = (await import(spec.module))[spec.exportName];
+    const rows = await parser({ fetchText: readPortal(spec.hosts), url: source.url, now, maxDate: cutoff });
+    if (!Array.isArray(rows)) throw new Error('Unexpected portal response');
+    const open = rows.map(row => normalisePortalRow(row, source)).filter(row => row?.title && isOpenRelease(row));
+    return { source, tenders: open, status: `ok (${rows.length} notices read; ${open.length} open)${rows.partialReason ? ' — partial: ' + rows.partialReason : ''}`, partial: Boolean(rows.partialReason) };
+  }
+  const lookback = ['nepo-via-find-a-tender', 'atamis-via-find-a-tender'].includes(source.type) ? 30 : 7;
   const from = new Date(now.getTime() - lookback * 86400000).toISOString().slice(0, 10);
   const today = now.toISOString().slice(0, 10);
   let objects;
-  if (['contracts-finder', 'find-a-tender', 'nepo-via-find-a-tender'].includes(source.type)) {
+  if (['contracts-finder', 'find-a-tender', 'nepo-via-find-a-tender', 'atamis-via-find-a-tender'].includes(source.type)) {
     const url = new URL(source.url);
     if (source.type === 'contracts-finder') {
       url.search = new URLSearchParams({ publishedFrom: from, publishedTo: today, stages: 'tender', limit: '100' });
@@ -150,6 +198,10 @@ async function collect(source) {
     }
     objects = await collectPackages(url);
     if (source.type === 'nepo-via-find-a-tender') objects = objects.filter(isOnNepoOpen);
+    if (source.type === 'atamis-via-find-a-tender') {
+      const { isAtamisRelease } = await import('./bmc-atamis.mjs');
+      objects = objects.filter(isAtamisRelease);
+    }
   } else if (source.type === 'watched-framework') {
     const out = await fetchJson(source.url);
     const record = out?.records?.find(record => record.ocid === source.ocid);
@@ -176,7 +228,10 @@ async function collect(source) {
   const unique = new Map();
   for (const o of objects) {
     const n = normaliseRelease(o, source);
-    if (source.type === 'watched-framework') n.watchedFramework = true;
+    if (source.type === 'watched-framework') {
+      n.watchedFramework = true;
+      if (source.watchNote) n.description = clean(source.watchNote) + ' ' + n.description;
+    }
     if (!n.title) continue;
     const key = `${source.id}|${n.id}|${n.title}`;
     if (!unique.has(key)) unique.set(key, n);
@@ -190,9 +245,9 @@ const results = await Promise.all((config.sources || []).map(async source => {
   try { return await collect(source); }
   catch (err) { return { source, tenders: [], status: `error: ${err.message}` }; }
 }));
-for (const { source, tenders, status } of results) {
+for (const { source, tenders, status, partial } of results) {
   all.push(...tenders);
-  sourceStatus.push({ id: source.id, name: source.name, status, checkedAt: now.toISOString() });
+  sourceStatus.push({ id: source.id, name: source.name, status, ...(partial ? { partial: true } : {}), checkedAt: now.toISOString() });
   console.log(`${source.name}: ${status}`);
 }
 if (!sourceStatus.some(source => source.status.startsWith('ok ('))) {
@@ -207,13 +262,21 @@ const carried = (previous.tenders || []).filter(t => failedSources.has(t.sourceI
 all.push(...carried.map(t => ({ ...t, stale: true })));
 
 const seen = new Map();
+const aliases = new Map();
 for (const t of all.map(scoreTender)) {
-  const key = t.url || `${t.source}|${t.title}|${t.buyer}`;
+  const squash = value => lower(value).replace(/[’']/g, '').replace(/[^a-z0-9]+/g,' ').trim();
+  const title = squash(t.title).replace(/^(?:dn|c|q)\d+\s+/, '');
+  const buyer = squash(t.buyer).replace(/\b(?:borough|city|county|metropolitan)\s+(?=council\b)/g,'');
+  const closing = Date.parse(t.deadline);
+  const semanticKey = title && buyer && Number.isFinite(closing) ? `${title}|${buyer}|${closing}` : '';
+  const key = aliases.get(t.url) || aliases.get(semanticKey) || t.url || semanticKey || `${t.source}|${t.title}|${t.buyer}`;
+  if (t.url) aliases.set(t.url, key);
+  if (semanticKey) aliases.set(semanticKey, key);
   const previous = seen.get(key);
   if (!previous || (!t.stale && t.watchedFramework && !previous.watchedFramework) ||
       (!t.stale && previous.stale) ||
       (Boolean(t.stale) === Boolean(previous.stale) && !previous.watchedFramework && (t.score > previous.score ||
-      (t.score === previous.score && t.sourceId === 'nepo-open')))) seen.set(key, t);
+      (t.score === previous.score && ['nepo-open','yor-tender','nhs-atamis','the-chest'].includes(t.sourceId))))) seen.set(key, t);
 }
 
 const tenders = [...seen.values()]
@@ -221,7 +284,7 @@ const tenders = [...seen.values()]
   .filter(t => t.watchedFramework || !config.minimumValue || !t.value || t.value >= config.minimumValue)
   .sort((a, b) => Number(Boolean(b.watchedFramework)) - Number(Boolean(a.watchedFramework)) || b.score - a.score || String(a.deadline).localeCompare(String(b.deadline)));
 
-const output = { generatedAt: now.toISOString(), partial: failedSources.size > 0, count: tenders.length, sourceStatus, tenders };
+const output = { generatedAt: now.toISOString(), partial: failedSources.size > 0 || sourceStatus.some(s => s.partial), count: tenders.length, sourceStatus, tenders };
 await fs.mkdir(path.join(ROOT, 'data'), { recursive: true });
 await fs.writeFile(outputPath, JSON.stringify(output, null, 2) + '\n');
 console.log(`BMC Tender Watch: ${tenders.length} relevant opportunities retained from ${all.length} candidate notices.`);
