@@ -54,11 +54,11 @@
     },
     {
       "id": "nepo-open",
-      "name": "NEPO Open",
-      "type": "generic-page",
-      "enabled": false,
-      "url": "https://www.nepo.org/open",
-      "note": "Registration may be required for full opportunity access."
+      "name": "NEPO Open (via Find a Tender)",
+      "type": "nepo-via-find-a-tender",
+      "enabled": true,
+      "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages",
+      "note": "Includes public notices advertising on Open that were published or updated in the last 30 days. Does not cover portal-only opportunities or private invitations."
     },
     {
       "id": "in-tend",

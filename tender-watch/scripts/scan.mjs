@@ -30,7 +30,7 @@ function normaliseRelease(release, source) {
   const classifications = [tender.mainProcurementCategory, ...items.map(i => i.classification?.description), ...items.flatMap(i => arr(i.additionalClassifications).map(c => c.description))].filter(Boolean);
   const docs = arr(tender.documents || release.documents);
   const url = first(
-    source.id === 'find-a-tender' && /^\d{6}-\d{4}$/.test(release.id || '') ? `https://www.find-tender.service.gov.uk/Notice/${release.id}` : '',
+    ['find-a-tender', 'nepo-open'].includes(source.id) && /^\d{6}-\d{4}$/.test(release.id || '') ? `https://www.find-tender.service.gov.uk/Notice/${release.id}` : '',
     tender.documents?.find?.(d => d.url)?.url,
     docs.find(d => d.url)?.url,
     release.uri,
@@ -123,6 +123,10 @@ async function collectPackages(url) {
   return releases;
 }
 
+function isOnNepoOpen(release) {
+  return /https?:\/\/(?:www\.)?open-uk\.org(?=[\/?#"'\s])/i.test(JSON.stringify(release));
+}
+
 function isOpenRelease(release) {
   const tender = release?.tender || release;
   if (/\b(?:consultants?|consultancy)\b/i.test(tender?.title || '')) return false;
@@ -133,10 +137,11 @@ function isOpenRelease(release) {
 
 async function collect(source) {
   if (!source.enabled) return { source, tenders: [], status: 'disabled' };
-  const from = new Date(now.getTime() - 7 * 86400000).toISOString().slice(0, 10);
+  const lookback = source.type === 'nepo-via-find-a-tender' ? 30 : 7;
+  const from = new Date(now.getTime() - lookback * 86400000).toISOString().slice(0, 10);
   const today = now.toISOString().slice(0, 10);
   let objects;
-  if (source.type === 'contracts-finder' || source.type === 'find-a-tender') {
+  if (['contracts-finder', 'find-a-tender', 'nepo-via-find-a-tender'].includes(source.type)) {
     const url = new URL(source.url);
     if (source.type === 'contracts-finder') {
       url.search = new URLSearchParams({ publishedFrom: from, publishedTo: today, stages: 'tender', limit: '100' });
@@ -144,6 +149,7 @@ async function collect(source) {
       url.search = new URLSearchParams({ updatedFrom: from + 'T00:00:00', updatedTo: today + 'T23:59:59', stages: 'tender', limit: '100' });
     }
     objects = await collectPackages(url);
+    if (source.type === 'nepo-via-find-a-tender') objects = objects.filter(isOnNepoOpen);
   } else if (source.type === 'pcs') {
     const mm = String(now.getUTCMonth() + 1).padStart(2, '0');
     const data = await fetchJson(`${source.url}?dateFrom=${mm}-${now.getUTCFullYear()}&noticeType=2&outputType=0`);
@@ -194,7 +200,9 @@ const seen = new Map();
 for (const t of all.map(scoreTender)) {
   const key = t.url || `${t.source}|${t.title}|${t.buyer}`;
   const previous = seen.get(key);
-  if (!previous || t.score > previous.score) seen.set(key, t);
+  if (!previous || (!t.stale && previous.stale) ||
+      (Boolean(t.stale) === Boolean(previous.stale) && (t.score > previous.score ||
+      (t.score === previous.score && t.sourceId === 'nepo-open')))) seen.set(key, t);
 }
 
 const tenders = [...seen.values()]
