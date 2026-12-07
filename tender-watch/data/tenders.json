@@ -1,55 +1,73 @@
 {
-  "generatedAt": "2026-12-07T16:45:46.064Z",
+  "generatedAt": "2026-12-07T17:08:06.492Z",
   "partial": true,
-  "count": 1,
+  "count": 3,
   "sourceStatus": [
     {
       "id": "contracts-finder",
       "name": "Contracts Finder",
       "status": "ok (47 notices read; 31 open)",
-      "checkedAt": "2026-12-07T16:45:46.064Z"
+      "checkedAt": "2026-12-07T17:08:06.492Z"
     },
     {
       "id": "find-a-tender",
       "name": "Find a Tender",
       "status": "ok (43 notices read; 37 open)",
-      "checkedAt": "2026-12-07T16:45:46.064Z"
+      "checkedAt": "2026-12-07T17:08:06.492Z"
     },
     {
       "id": "public-contracts-scotland",
       "name": "Public Contracts Scotland",
       "status": "error: fetch failed",
-      "checkedAt": "2026-12-07T16:45:46.064Z"
+      "checkedAt": "2026-12-07T17:08:06.492Z"
     },
     {
       "id": "sell2wales",
       "name": "Sell2Wales",
       "status": "disabled",
-      "checkedAt": "2026-12-07T16:45:46.064Z"
+      "checkedAt": "2026-12-07T17:08:06.492Z"
     },
     {
       "id": "nepo-open",
       "name": "NEPO Open (via Find a Tender)",
       "status": "ok (1 notices read; 1 open)",
-      "checkedAt": "2026-12-07T16:45:46.064Z"
+      "checkedAt": "2026-12-07T17:08:06.492Z"
     },
     {
       "id": "pagabo-framework",
       "name": "Pagabo (public framework)",
       "status": "ok (1 notices read; 1 open)",
-      "checkedAt": "2026-12-07T16:45:46.064Z"
+      "checkedAt": "2026-12-07T17:08:06.492Z"
     },
     {
       "id": "in-tend",
       "name": "In-tend / Sell2UK",
       "status": "disabled",
-      "checkedAt": "2026-12-07T16:45:46.064Z"
+      "checkedAt": "2026-12-07T17:08:06.492Z"
     },
     {
-      "id": "atamis",
-      "name": "Atamis portals",
-      "status": "disabled",
-      "checkedAt": "2026-12-07T16:45:46.064Z"
+      "id": "yor-tender",
+      "name": "YORtender (public)",
+      "status": "ok (35 notices read; 33 open)",
+      "checkedAt": "2026-12-07T17:08:06.492Z"
+    },
+    {
+      "id": "bradford-doors",
+      "name": "Bradford doors and windows (tracked)",
+      "status": "ok (1 notices read; 1 open)",
+      "checkedAt": "2026-12-07T17:08:06.492Z"
+    },
+    {
+      "id": "nhs-atamis",
+      "name": "NHS Atamis (via Find a Tender)",
+      "status": "ok (7 notices read; 6 open)",
+      "checkedAt": "2026-12-07T17:08:06.492Z"
+    },
+    {
+      "id": "the-chest",
+      "name": "The Chest (public)",
+      "status": "ok (10 notices read; 10 open)",
+      "checkedAt": "2026-12-07T17:08:06.492Z"
     }
   ],
   "tenders": [
@@ -285,6 +303,91 @@
         "carpentry",
         "glazing",
         "plastering"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "ocds-h6vhtk-07c794",
+      "source": "Bradford doors and windows (tracked)",
+      "sourceId": "bradford-doors",
+      "title": "Installation of Doors and Windows – Sub-Contractors Framework",
+      "description": "BMC check: confirm whether non-residential work can be bid for separately before pricing. City of Bradford Metropolitan District Council (the Council) is seeking tenders from suitably qualified and experienced contractors who are interested in providing works via a Framework Agreement for the installation of Doors and Windows and all associated works. The Framework will provide the Council with access to suitably qualified contractors for the installation, replacement, repair and associated works relating to windows and doors, including uPVC windows and doors, composite fire door sets and specialist fire-rated door sets where required. The works may be undertaken across properties and locations within the Bradford Metropolitan District and may include occupied and unoccupied buildings. Contractors will be required to work in a professional and safe manner and to minimise disruption to building users, residents, staff and members of the public.",
+      "buyer": "City of Bradford Metropolitan District Council",
+      "location": "UKE41",
+      "classifications": [
+        "works",
+        "Installation of doors and windows",
+        "Installation of doors and windows and related components",
+        "Installation of door and window frames",
+        "Installation of window frames",
+        "Installation of windows"
+      ],
+      "value": 1000000,
+      "currency": "GBP",
+      "published": "2026-12-01T11:35:40Z",
+      "deadline": "2027-01-13T16:00:00+00:00",
+      "url": "https://www.find-tender.service.gov.uk/Notice/113440-2026",
+      "watchedFramework": true,
+      "score": 19,
+      "stars": 1,
+      "matchedKeywords": [],
+      "reasons": []
+    },
+    {
+      "id": "100114019",
+      "source": "YORtender (public)",
+      "sourceId": "yor-tender",
+      "title": "Framework for the Provision of Facilities Management Repair and Maintenance Services",
+      "description": "North East Lincolnshire Council (the Authority) is seeking to establish a four (4) year framework for the provision of facilities management repair and maintenance services to assets owned and leased by the Authority throughout the borough. Assets include properties within leisure, corporate, commercial, industrial, education and residential sectors. The facilities management repair and maintenance services are being split into the following lots: Lot 1a - Asbestos Surveying and Analytical Works Lot 1b - Asbestos Emergency Reactive Works Lot 1c - Asbestos Removal Works Lot 1d - Asbestos Laboratory Services Lot 2a - Electrical Reactive and Planned Works Lot 2b - Electrical Statutory Planned Preventative Maintenance (PPM) Lot 3a - General Building Works Lot 3b - General Building Works - Flooring Lot 4 - Joinery and Carpentry Lot 5a - Mechanical Reactive and Planned Works Lot 5b - Mechanical Statutory Planned Preventative Maintenance (PPM)",
+      "buyer": "North East Lincolnshire Borough Council",
+      "location": "Yorkshire and Humber procurement portal",
+      "value": 0,
+      "currency": "GBP",
+      "published": "2026-11-11T00:00:00.000Z",
+      "deadline": "2027-01-11T12:00:00.000Z",
+      "url": "https://yortender.eu-supply.com/ctm/Supplier/PublicPurchase/108964/0/0?B=YORTENDER",
+      "classifications": [
+        "50700000-2 Repair and maintenance services of building installations",
+        "71900000-7 Laboratory services",
+        "71600000-4 Technical testing, analysis and consultancy services",
+        "71315400-3 Building-inspection services",
+        "71315300-2 Building surveying services",
+        "71313410-2 Risk or hazard assessment for construction",
+        "45262660-5 Asbestos-removal work",
+        "90650000-8 Asbestos removal services",
+        "71620000-0 Analysis services",
+        "45310000-3 Electrical installation work",
+        "50711000-2 Repair and maintenance services of electrical building installat",
+        "71630000-3 Technical inspection and testing services",
+        "45233260-9 Pedestrian ways construction work",
+        "45262300-4 Concrete work",
+        "45262520-2 Bricklaying work",
+        "45410000-4 Plastering work",
+        "45443000-4 Facade work",
+        "45453000-7 Overhaul and refurbishment work",
+        "45432100-5 Floor laying and covering work",
+        "45432110-8 Floor-laying work",
+        "45432111-5 Laying work of flexible floor coverings",
+        "45420000-7 Joinery and carpentry installation work",
+        "45259000-7 Repair and maintenance of plant",
+        "45330000-9 Plumbing and sanitary works",
+        "45350000-5 Mechanical installations",
+        "50531100-7 Repair and maintenance services of boilers",
+        "50710000-5 Repair and maintenance services of electrical and mechanical bui",
+        "50720000-8 Repair and maintenance services of central heating"
+      ],
+      "score": 72,
+      "stars": 4,
+      "matchedKeywords": [
+        "PPM",
+        "electrical",
+        "plumbing",
+        "heating",
+        "joinery",
+        "carpentry",
+        "flooring",
+        "plastering",
+        "general building"
       ],
       "reasons": []
     }
