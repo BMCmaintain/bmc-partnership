@@ -1,6 +1,50 @@
 {
-  "generatedAt": null,
+  "generatedAt": "2026-12-07T16:30:26.003Z",
+  "partial": true,
   "count": 0,
-  "sourceStatus": [],
+  "sourceStatus": [
+    {
+      "id": "contracts-finder",
+      "name": "Contracts Finder",
+      "status": "ok (47 notices read; 31 open)",
+      "checkedAt": "2026-12-07T16:30:26.003Z"
+    },
+    {
+      "id": "find-a-tender",
+      "name": "Find a Tender",
+      "status": "ok (43 notices read; 37 open)",
+      "checkedAt": "2026-12-07T16:30:26.003Z"
+    },
+    {
+      "id": "public-contracts-scotland",
+      "name": "Public Contracts Scotland",
+      "status": "error: fetch failed",
+      "checkedAt": "2026-12-07T16:30:26.003Z"
+    },
+    {
+      "id": "sell2wales",
+      "name": "Sell2Wales",
+      "status": "disabled",
+      "checkedAt": "2026-12-07T16:30:26.003Z"
+    },
+    {
+      "id": "nepo-open",
+      "name": "NEPO Open",
+      "status": "disabled",
+      "checkedAt": "2026-12-07T16:30:26.003Z"
+    },
+    {
+      "id": "in-tend",
+      "name": "In-tend / Sell2UK",
+      "status": "disabled",
+      "checkedAt": "2026-12-07T16:30:26.003Z"
+    },
+    {
+      "id": "atamis",
+      "name": "Atamis portals",
+      "status": "disabled",
+      "checkedAt": "2026-12-07T16:30:26.003Z"
+    }
+  ],
   "tenders": []
 }
