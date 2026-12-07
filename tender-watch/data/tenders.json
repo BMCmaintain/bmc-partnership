@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T16:30:26.003Z",
+  "generatedAt": "2026-12-07T16:44:01.340Z",
   "partial": true,
   "count": 0,
   "sourceStatus": [
@@ -7,43 +7,43 @@
       "id": "contracts-finder",
       "name": "Contracts Finder",
       "status": "ok (47 notices read; 31 open)",
-      "checkedAt": "2026-12-07T16:30:26.003Z"
+      "checkedAt": "2026-12-07T16:44:01.340Z"
     },
     {
       "id": "find-a-tender",
       "name": "Find a Tender",
       "status": "ok (43 notices read; 37 open)",
-      "checkedAt": "2026-12-07T16:30:26.003Z"
+      "checkedAt": "2026-12-07T16:44:01.340Z"
     },
     {
       "id": "public-contracts-scotland",
       "name": "Public Contracts Scotland",
       "status": "error: fetch failed",
-      "checkedAt": "2026-12-07T16:30:26.003Z"
+      "checkedAt": "2026-12-07T16:44:01.340Z"
     },
     {
       "id": "sell2wales",
       "name": "Sell2Wales",
       "status": "disabled",
-      "checkedAt": "2026-12-07T16:30:26.003Z"
+      "checkedAt": "2026-12-07T16:44:01.340Z"
     },
     {
       "id": "nepo-open",
-      "name": "NEPO Open",
-      "status": "disabled",
-      "checkedAt": "2026-12-07T16:30:26.003Z"
+      "name": "NEPO Open (via Find a Tender)",
+      "status": "ok (1 notices read; 1 open)",
+      "checkedAt": "2026-12-07T16:44:01.340Z"
     },
     {
       "id": "in-tend",
       "name": "In-tend / Sell2UK",
       "status": "disabled",
-      "checkedAt": "2026-12-07T16:30:26.003Z"
+      "checkedAt": "2026-12-07T16:44:01.340Z"
     },
     {
       "id": "atamis",
       "name": "Atamis portals",
       "status": "disabled",
-      "checkedAt": "2026-12-07T16:30:26.003Z"
+      "checkedAt": "2026-12-07T16:44:01.340Z"
     }
   ],
   "tenders": []
