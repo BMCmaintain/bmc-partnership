@@ -30,7 +30,7 @@ function normaliseRelease(release, source) {
   const classifications = [tender.mainProcurementCategory, ...items.map(i => i.classification?.description), ...items.flatMap(i => arr(i.additionalClassifications).map(c => c.description))].filter(Boolean);
   const docs = arr(tender.documents || release.documents);
   const url = first(
-    ['find-a-tender', 'nepo-open'].includes(source.id) && /^\d{6}-\d{4}$/.test(release.id || '') ? `https://www.find-tender.service.gov.uk/Notice/${release.id}` : '',
+    ['find-a-tender', 'nepo-open', 'pagabo-framework'].includes(source.id) && /^\d{6}-\d{4}$/.test(release.id || '') ? `https://www.find-tender.service.gov.uk/Notice/${release.id}` : '',
     tender.documents?.find?.(d => d.url)?.url,
     docs.find(d => d.url)?.url,
     release.uri,
@@ -150,6 +150,15 @@ async function collect(source) {
     }
     objects = await collectPackages(url);
     if (source.type === 'nepo-via-find-a-tender') objects = objects.filter(isOnNepoOpen);
+  } else if (source.type === 'watched-framework') {
+    const out = await fetchJson(source.url);
+    const record = out?.records?.find(record => record.ocid === source.ocid);
+    if (!record?.compiledRelease?.tender || !Array.isArray(record.releases)) throw new Error('Unexpected framework record');
+    const latestNotice = record.releases
+      .filter(r => r.tag?.some(tag => tag === 'tender' || tag === 'tenderUpdate') && /^\d{6}-\d{4}$/.test(r.id || ''))
+      .sort((a,b) => Date.parse(b.date) - Date.parse(a.date))[0];
+    if (!latestNotice) throw new Error('No published tender notice in framework record');
+    objects = [{ ...record.compiledRelease, id: latestNotice.id }];
   } else if (source.type === 'pcs') {
     const mm = String(now.getUTCMonth() + 1).padStart(2, '0');
     const data = await fetchJson(`${source.url}?dateFrom=${mm}-${now.getUTCFullYear()}&noticeType=2&outputType=0`);
@@ -167,6 +176,7 @@ async function collect(source) {
   const unique = new Map();
   for (const o of objects) {
     const n = normaliseRelease(o, source);
+    if (source.type === 'watched-framework') n.watchedFramework = true;
     if (!n.title) continue;
     const key = `${source.id}|${n.id}|${n.title}`;
     if (!unique.has(key)) unique.set(key, n);
@@ -200,15 +210,16 @@ const seen = new Map();
 for (const t of all.map(scoreTender)) {
   const key = t.url || `${t.source}|${t.title}|${t.buyer}`;
   const previous = seen.get(key);
-  if (!previous || (!t.stale && previous.stale) ||
-      (Boolean(t.stale) === Boolean(previous.stale) && (t.score > previous.score ||
+  if (!previous || (!t.stale && t.watchedFramework && !previous.watchedFramework) ||
+      (!t.stale && previous.stale) ||
+      (Boolean(t.stale) === Boolean(previous.stale) && !previous.watchedFramework && (t.score > previous.score ||
       (t.score === previous.score && t.sourceId === 'nepo-open')))) seen.set(key, t);
 }
 
 const tenders = [...seen.values()]
-  .filter(t => t.score >= (config.minimumScore ?? 45))
-  .filter(t => !config.minimumValue || !t.value || t.value >= config.minimumValue)
-  .sort((a, b) => b.score - a.score || String(a.deadline).localeCompare(String(b.deadline)));
+  .filter(t => t.watchedFramework || t.score >= (config.minimumScore ?? 45))
+  .filter(t => t.watchedFramework || !config.minimumValue || !t.value || t.value >= config.minimumValue)
+  .sort((a, b) => Number(Boolean(b.watchedFramework)) - Number(Boolean(a.watchedFramework)) || b.score - a.score || String(a.deadline).localeCompare(String(b.deadline)));
 
 const output = { generatedAt: now.toISOString(), partial: failedSources.size > 0, count: tenders.length, sourceStatus, tenders };
 await fs.mkdir(path.join(ROOT, 'data'), { recursive: true });
