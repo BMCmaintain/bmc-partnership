@@ -1,73 +1,73 @@
 {
-  "generatedAt": "2026-12-16T17:46:53.567Z",
+  "generatedAt": "2026-12-17T13:58:18.188Z",
   "partial": true,
-  "count": 2,
+  "count": 3,
   "sourceStatus": [
     {
       "id": "contracts-finder",
       "name": "Contracts Finder",
-      "status": "ok (50 notices read; 41 open)",
-      "checkedAt": "2026-12-16T17:46:53.567Z"
+      "status": "ok (53 notices read; 43 open)",
+      "checkedAt": "2026-12-17T13:58:18.188Z"
     },
     {
       "id": "find-a-tender",
       "name": "Find a Tender",
-      "status": "ok (44 notices read; 44 open)",
-      "checkedAt": "2026-12-16T17:46:53.567Z"
+      "status": "ok (40 notices read; 40 open)",
+      "checkedAt": "2026-12-17T13:58:18.188Z"
     },
     {
       "id": "public-contracts-scotland",
       "name": "Public Contracts Scotland",
       "status": "error: fetch failed",
-      "checkedAt": "2026-12-16T17:46:53.567Z"
+      "checkedAt": "2026-12-17T13:58:18.188Z"
     },
     {
       "id": "sell2wales",
       "name": "Sell2Wales",
       "status": "disabled",
-      "checkedAt": "2026-12-16T17:46:53.567Z"
+      "checkedAt": "2026-12-17T13:58:18.188Z"
     },
     {
       "id": "nepo-open",
       "name": "NEPO Open (via Find a Tender)",
       "status": "ok (2 notices read; 1 open)",
-      "checkedAt": "2026-12-16T17:46:53.567Z"
+      "checkedAt": "2026-12-17T13:58:18.188Z"
     },
     {
       "id": "pagabo-framework",
       "name": "Pagabo (public framework)",
       "status": "ok (1 notices read; 1 open)",
-      "checkedAt": "2026-12-16T17:46:53.567Z"
+      "checkedAt": "2026-12-17T13:58:18.188Z"
     },
     {
       "id": "in-tend",
       "name": "In-tend / Sell2UK",
       "status": "disabled",
-      "checkedAt": "2026-12-16T17:46:53.567Z"
+      "checkedAt": "2026-12-17T13:58:18.188Z"
     },
     {
       "id": "yor-tender",
       "name": "YORtender (public)",
-      "status": "ok (34 notices read; 32 open)",
-      "checkedAt": "2026-12-16T17:46:53.567Z"
+      "status": "ok (33 notices read; 31 open)",
+      "checkedAt": "2026-12-17T13:58:18.188Z"
     },
     {
       "id": "bradford-doors",
       "name": "Bradford doors and windows (tracked)",
       "status": "ok (1 notices read; 1 open)",
-      "checkedAt": "2026-12-16T17:46:53.567Z"
+      "checkedAt": "2026-12-17T13:58:18.188Z"
     },
     {
       "id": "nhs-atamis",
       "name": "NHS Atamis (via Find a Tender)",
       "status": "ok (6 notices read; 6 open)",
-      "checkedAt": "2026-12-16T17:46:53.567Z"
+      "checkedAt": "2026-12-17T13:58:18.188Z"
     },
     {
       "id": "the-chest",
       "name": "The Chest (public)",
       "status": "error: fetch failed",
-      "checkedAt": "2026-12-16T17:46:53.567Z"
+      "checkedAt": "2026-12-17T13:58:18.188Z"
     }
   ],
   "tenders": [
@@ -332,6 +332,32 @@
       "stars": 1,
       "matchedKeywords": [],
       "reasons": []
+    },
+    {
+      "id": "ocds-b5fd17-08c33953-687d-4aa7-b47c-654c5a40629d",
+      "source": "Contracts Finder",
+      "sourceId": "contracts-finder",
+      "title": "5157/EFM/RH - Fire Alarm Maintenance Service",
+      "description": "5157/EFM/RH - Fire Alarm Maintenance Service The University of Sheffield is looking to contract with a supplier for the Provision of Fire Alarm Maintenance across the University of Sheffield campus and wider Advanced Mechanical Research Centre (AMRC) sites. The chosen Contractor will manage all works undertaken to the Fire Alarm Systems, working in accordance with the current edition of British Standard BS 5839-1:2025, including all current amendments and OPP_EG12 Electrical Services Guide. The Contractor will undertake all Planned Maintenance Activities and all reactive activities as required. Providing fully comprehensive maintenance cover 365 days per year, 24 hours per day. This is an open tender process following University process. The Invitation to Tender (ITT) can be downloaded by registering and expressing your interest on the University`s e-tendering system NEUPC Delta portal: NEUPC - Procurement Portal. Completed tenders must be returned through the same e-tendering system. A site visit is available to all potential bidders on Tuesday 1st of December 2026 from 13:00 to 15:00, at the University of Sheffield Main Campus. Attendance is limited to a maximum of two representatives per supplier. If you wish to attend, please confirm via the Delta Message Centre by 12 noon (UK time) on Friday 27th of November 2026. Access Code - Y28YU3S7Q5",
+      "buyer": "UNIVERSITY OF SHEFFIELD",
+      "location": "Yorkshire and the Humber",
+      "classifications": [
+        "services"
+      ],
+      "value": 150000,
+      "currency": "GBP",
+      "published": "2026-12-16T14:04:29Z",
+      "deadline": "2027-01-15T12:00:00Z",
+      "url": "https://www.contractsfinder.service.gov.uk/Notice/684f64ce-652f-428f-9b70-2390d7641481",
+      "score": 45,
+      "stars": 2,
+      "matchedKeywords": [
+        "planned maintenance",
+        "electrical"
+      ],
+      "reasons": [
+        "Priority match: planned maintenance"
+      ]
     }
   ]
 }
