@@ -1,73 +1,73 @@
 {
-  "generatedAt": "2026-12-21T16:38:11.188Z",
+  "generatedAt": "2026-12-22T14:47:59.529Z",
   "partial": true,
   "count": 3,
   "sourceStatus": [
     {
       "id": "contracts-finder",
       "name": "Contracts Finder",
-      "status": "ok (51 notices read; 37 open)",
-      "checkedAt": "2026-12-21T16:38:11.188Z"
+      "status": "ok (54 notices read; 39 open)",
+      "checkedAt": "2026-12-22T14:47:59.529Z"
     },
     {
       "id": "find-a-tender",
       "name": "Find a Tender",
-      "status": "ok (52 notices read; 48 open)",
-      "checkedAt": "2026-12-21T16:38:11.188Z"
+      "status": "ok (49 notices read; 44 open)",
+      "checkedAt": "2026-12-22T14:47:59.529Z"
     },
     {
       "id": "public-contracts-scotland",
       "name": "Public Contracts Scotland",
       "status": "error: fetch failed",
-      "checkedAt": "2026-12-21T16:38:11.188Z"
+      "checkedAt": "2026-12-22T14:47:59.529Z"
     },
     {
       "id": "sell2wales",
       "name": "Sell2Wales",
       "status": "disabled",
-      "checkedAt": "2026-12-21T16:38:11.188Z"
+      "checkedAt": "2026-12-22T14:47:59.529Z"
     },
     {
       "id": "nepo-open",
       "name": "NEPO Open (via Find a Tender)",
       "status": "ok (2 notices read; 1 open)",
-      "checkedAt": "2026-12-21T16:38:11.188Z"
+      "checkedAt": "2026-12-22T14:47:59.529Z"
     },
     {
       "id": "pagabo-framework",
       "name": "Pagabo (public framework)",
       "status": "ok (1 notices read; 1 open)",
-      "checkedAt": "2026-12-21T16:38:11.188Z"
+      "checkedAt": "2026-12-22T14:47:59.529Z"
     },
     {
       "id": "in-tend",
       "name": "In-tend / Sell2UK",
       "status": "disabled",
-      "checkedAt": "2026-12-21T16:38:11.188Z"
+      "checkedAt": "2026-12-22T14:47:59.529Z"
     },
     {
       "id": "yor-tender",
       "name": "YORtender (public)",
-      "status": "ok (31 notices read; 29 open)",
-      "checkedAt": "2026-12-21T16:38:11.188Z"
+      "status": "ok (33 notices read; 31 open)",
+      "checkedAt": "2026-12-22T14:47:59.529Z"
     },
     {
       "id": "bradford-doors",
       "name": "Bradford doors and windows (tracked)",
       "status": "ok (1 notices read; 1 open)",
-      "checkedAt": "2026-12-21T16:38:11.188Z"
+      "checkedAt": "2026-12-22T14:47:59.529Z"
     },
     {
       "id": "nhs-atamis",
       "name": "NHS Atamis (via Find a Tender)",
       "status": "ok (7 notices read; 7 open)",
-      "checkedAt": "2026-12-21T16:38:11.188Z"
+      "checkedAt": "2026-12-22T14:47:59.529Z"
     },
     {
       "id": "the-chest",
       "name": "The Chest (public)",
       "status": "error: fetch failed",
-      "checkedAt": "2026-12-21T16:38:11.188Z"
+      "checkedAt": "2026-12-22T14:47:59.529Z"
     }
   ],
   "tenders": [
